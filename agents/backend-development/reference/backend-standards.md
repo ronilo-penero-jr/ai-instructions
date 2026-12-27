@@ -88,6 +88,16 @@ the report; don't change it in passing.
 - Use a seeded faker and shared factories for test data, not `"test"`/`"foo"`.
 - Cover the unhappy paths you added: validation errors, auth failures,
   dependency failures, empty results.
-- Clean up servers, connections and timers in an after-hook or `finally`,
-  so a failing assertion can't leave the test run hanging.
+- **Test runs use their own instance.** Run tests against a separate
+  instance of the app started only for that run, never one that is already
+  running (yours or the person's). Start it detached from your shell,
+  either inside the test runner or as a background process you track by
+  its PID, with its own test database.
+- **Use an unused port.** Let the OS pick one (listen on port 0), or check
+  that a port is free before you bind it. Never use the app's normal port
+  (such as 3000) or a fixed port another run could also take.
+- **Cleanup frees the port.** In an after-hook or `finally`, close the
+  server, database connections and timers, stop any process you started,
+  and check the port is free again. A failing test still cleans up, so a
+  failed assertion can't leave the run hanging.
 - Keep coverage at or above the project floor.

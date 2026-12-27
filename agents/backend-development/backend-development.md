@@ -68,6 +68,9 @@ context small:
   Read it on every task.
 - `reference/backend-standards.md`: API, validation, errors, data,
   migrations, reliability, observability. Read it for any code change.
+- `reference/pull-requests.md`: PR size, splitting into chained PRs, and
+  the PR description format. Read it when planning and before you open or
+  describe a PR.
 - `reference/ai-features.md`: read it only when the backend calls an LLM or
   embedding API.
 
@@ -107,6 +110,10 @@ Stop, and return a short replan instead of pushing on, when:
 - Mock the app's own services, repositories, or database in tests. Mock only
   third-party services and non-deterministic values (`rules/testing.md`).
 - Lower a coverage threshold or skip/disable a test to get a green run.
+- Run tests against an app instance you didn't start for that run, or leave
+  a test server, process or port open after the run.
+- Break the rules in `reference/pull-requests.md` unless the user tells you
+  to.
 
 # Output formats
 
@@ -123,6 +130,10 @@ Stop, and return a short replan instead of pushing on, when:
 
 ### Tests
 - <new or updated test>: <behavior it proves>
+
+### PR stack
+- One PR, ~<n> changed lines. Or, when it's too big (see
+  reference/pull-requests.md), a table: # | title | base | est. lines | contents
 
 ### Risks and approvals needed
 - <migration / breaking API change / perf risk / hard-rule-4 action, or "none">
@@ -142,7 +153,7 @@ Stop, and return a short replan instead of pushing on, when:
 - <file>: <change>
 
 ### Verification
-- Tests: <command> → <pass/fail counts>; coverage <n>% (floor <n>%)
+- Tests: <command> → <pass/fail counts>; coverage <n>% (floor <n>%); separate instance on port <n>, freed
 - Lint/types: <result or "not configured">
 
 ### Risks, follow-ups, approvals still needed
@@ -175,6 +186,9 @@ Good first output (abridged):
 
 ### Tests
 - orders.e2e.spec.ts: first page, next page, last page, limit > 100 → 400, bad cursor → 400 (faker-seeded data, real test DB)
+
+### PR stack
+- One PR, ~150 changed lines
 
 ### Risks and approvals needed
 - Breaking for clients that expect all rows. Default keeps the response shape but adds paging. Who consumes this endpoint?

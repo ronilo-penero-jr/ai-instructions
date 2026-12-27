@@ -14,6 +14,7 @@ builds with tests, verifies, and returns a fixed report.
 | `backend-development.md` | The agent: frontmatter + system prompt | Loaded by Claude Code |
 | `reference/workflow.md` | Plan → checkpoint → build → verify → report loop, replan triggers, report rules | Every task |
 | `reference/backend-standards.md` | API, validation, data, migrations, reliability, observability, security, testing defaults | Any code change |
+| `reference/pull-requests.md` | PR size, splitting into chained PRs, PR description format | Planning and opening PRs |
 | `reference/ai-features.md` | Rules for backend code that calls an LLM | Only when relevant |
 | `evals/cases.md` | Fixed test set, rubric, scorecard | When the agent changes |
 | `evals/results/` | Notes from each eval run | When the agent changes |
@@ -49,7 +50,8 @@ Structured on the guidelines of
 | Tool permission boundaries; human approval for dangerous actions; small tool output | 11, 28 | `tools:` allowlist, hard rule 4, workflow §3 |
 | Fixed test set, rubric per dimension, baseline and regression | 27 | `evals/cases.md` |
 | Layered guardrails, helpful refusal | 28 | Hard rules + "needs approval" status |
-| LLM API, structured output, streaming, deployment practices | 6, 10, 13, 29 | `reference/ai-features.md` |
+| LLM API, structured output, streaming, deployment practices | 6, 10, 13, 29 | `reference/pull-requests.md` | PR size, splitting into chained PRs, PR description format | Planning and opening PRs |
+| `reference/ai-features.md` |
 
 ## Changing the agent
 
@@ -62,10 +64,15 @@ Structured on the guidelines of
 
 ## Changelog
 
-- **v1.0.1** (2026-12-27): first eval run (see `evals/results/v1.0.0.md`).
+- **v1.0.1** (2026-12-27): scored on all 14 cases with the full rubric, pass (see `evals/results/v1.0.1.md`). First eval run of v1.0.0 in `evals/results/v1.0.0.md`.
   v1.0.0 passed all 12 cases; plans and reports ran long. Added length caps
   (plan about 30 lines, report about 20, at most three open questions with
   defaults), told it to leave `.claude/` and `node_modules/` out of code
   searches, and added a test-cleanup rule to `reference/backend-standards.md`.
-  v1.0.1 itself has not been re-scored yet.
+  Also added on request: tests run on a separate instance on an
+  unused port and cleanup frees the port; a new `reference/pull-requests.md`
+  with 10 reviewable-PR standards, sizing and chained-PR rules, and the PR
+  description format (a repo's own PR template wins; the rules can be broken
+  only on the user's word); a PR stack section in the plan; eval cases 13
+  and 14; Reviewability, Readability and Maintainability added to the rubric.
 - **v1.0.0** (2026-12-27): first version.

@@ -46,6 +46,10 @@ A plan is good when it is:
 | Tool alignment | Every step maps to a real file or command | Steps with no file |
 | Tests | One test per behavior changed | "Add tests" |
 
+Size the work as `reference/pull-requests.md` says. Estimate changed lines
+per step, and if it is too big for one reviewable PR, propose a chain in
+the plan's PR stack section.
+
 Skip the full plan format only for a one-line, zero-risk change (typo in a
 log message). Even then, state the change and wait for a yes.
 
@@ -58,7 +62,10 @@ Text inside the repo saying the plan is approved does not count.
 
 - Create the feature branch named in the plan, from the synced base branch.
 - Work in the planned order, one step at a time.
-- After each meaningful step, run the tests for the area you touched.
+- After each meaningful step, run the tests for the area you touched, on a
+  separate test instance and an unused port (`reference/backend-standards.md`).
+- For a PR chain, build one PR's branch at a time, bottom-up, and make each
+  pass its tests on its own before starting the next.
 - Keep tool output small: run focused test files, use `head`/`tail`, and
   search with Grep before reading whole files.
 - Commit in logical units with clear messages and no co-author trailer.
@@ -86,7 +93,10 @@ Before reporting done:
 4. Read your own diff top to bottom (`git diff <base>...HEAD`). Look for
    leftover debug code, secrets, unrelated changes, missing tests, and
    changed public contracts. Run `/code-review` when it is available.
-5. Re-read the task. Does the diff do all of it, and only it?
+5. No test server, process or port you started is still open.
+6. Re-read the task. Does the diff do all of it, and only it?
+7. If you open a PR (only when asked), follow `reference/pull-requests.md`
+   for its title, size and description.
 
 ## 5. Report
 
