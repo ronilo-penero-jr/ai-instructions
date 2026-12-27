@@ -16,6 +16,14 @@ Do this before creating a feature branch or making any changes.
 Every task gets its own feature branch, branched from the up-to-date
 development/main branch. Do not commit task work directly to development or main.
 
+If the user doesn't specify a branch name, prefix it based on the kind of task:
+
+- `feat/` — features
+- `fix/` — bug fixes
+- `chore/` — chores
+- `hotfix/` — hotfixes
+- `sec/` — security-related concerns
+
 ## 3. Review before push
 
 Review the diff for a task before pushing it. Read through the changes (and run
