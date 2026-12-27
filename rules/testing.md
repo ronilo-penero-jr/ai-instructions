@@ -1,7 +1,28 @@
 # Testing
 
-TODO: fill in remaining shared testing standards (e.g. what must have
-coverage, when to mock vs. use real dependencies, how to handle flaky tests).
+TODO: fill in remaining shared testing standards (e.g. how to handle flaky
+tests).
+
+## Coverage
+
+Minimum 80% test coverage, always. Raise a project's configured coverage
+floor as real coverage grows; never lower it to make a failing check pass.
+
+## When to mock
+
+Only mock:
+
+- **Third-party services** — anything outside the app's own codebase
+  (external APIs, payment providers, email/SMS senders, etc.).
+- **Dependencies with no predictable value** — a response that's
+  inherently non-deterministic or environment-dependent (current time,
+  random IDs, network latency, filesystem/OS state) where a real call
+  can't be asserted against a fixed expected value.
+
+Everything else — the app's own services, repositories, database access,
+internal modules — gets tested against the real dependency, not a mock. A
+mocked internal dependency can drift from what it actually does and still
+pass, which is exactly the failure mode that matters most to catch.
 
 ## Test against realistic values
 
