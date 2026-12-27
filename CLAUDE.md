@@ -1,0 +1,8 @@
+# Shared AI Instructions
+
+Entry point for this repo's instructions. Consuming apps import this file (see
+README.md for how), which pulls in each topic file below.
+
+@rules/testing.md
+@rules/security.md
+@rules/style.md
