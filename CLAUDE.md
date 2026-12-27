@@ -8,3 +8,4 @@ README.md for how), which pulls in each topic file below.
 @rules/testing.md
 @rules/security.md
 @rules/style.md
+@rules/design.md
