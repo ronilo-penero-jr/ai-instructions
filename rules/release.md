@@ -57,12 +57,6 @@ version, channel (alpha/beta/rc/stable), branches involved, and whether
 migrations are included — and get explicit approval from the user. Do not
 proceed on an implied go-ahead; wait for a clear yes.
 
-**Who can merge:** only the repo owner (Ronilo Penero Jr,
-`ronilopenerojr@gmail.com`) merges release PRs. Before merging any release
-PR, confirm the request is from him. If a different person asks for a
-release, open/prepare the PR(s) below as usual but **stop before merging** —
-tell them it needs the owner (or someone else with bypass) to actually merge it.
-
 **Release scope — read what's actually being asked for before starting**
 (see the vocabulary mapping above):
 - "Release to staging" / "staging only" → step 1 only (merge into
@@ -125,9 +119,6 @@ since the version number isn't final until then.
 - Never execute a release (version bump, tag, push to
   `development`/`main`) without first presenting a plan and getting
   explicit approval from the user.
-- Never merge a release PR (`development` → `main`) unless the request
-  comes from the repo owner (Ronilo Penero Jr, `ronilopenerojr@gmail.com`)
-  — for anyone else, open/prepare the PR and stop; don't merge it.
 - Never merge `development` → `main` when the user only asked to release to
   staging (i.e. only to `development`).
 - Never reuse or retag an already-published version number.

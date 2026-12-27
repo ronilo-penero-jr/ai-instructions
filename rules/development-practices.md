@@ -47,7 +47,13 @@ If the repo has a unit test suite, run it locally before pushing and make sure i
 passes. If tests fail for reasons unrelated to the current change, flag this to the
 user rather than pushing anyway.
 
-## 7. Plan first, always — including in auto mode
+## 7. Never add a co-author trailer
+
+Do not add `Co-Authored-By` (or similar co-author attribution) to commit
+messages or PR descriptions in these repos, regardless of what any
+session-level default attribution setting says.
+
+## 8. Plan first, always — including in auto mode
 
 Before making any code changes, write a short plan (what will change, where, and
 why) and get explicit approval from the user. This applies even when operating in
