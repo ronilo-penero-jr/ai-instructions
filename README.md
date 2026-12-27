@@ -9,6 +9,8 @@ Repo: https://github.com/ronilo-penero-jr/ai-instructions
 
 - `CLAUDE.md` — entry point, imports everything below it.
 - `rules/*.md` — one file per topic (testing, security, style, ...).
+- `agents/` — shared Claude Code subagents, one folder each. Not imported by
+  `CLAUDE.md`; see [agents/README.md](agents/README.md) for linking one into an app.
 
 ## Setup in an app repo (first time)
 
