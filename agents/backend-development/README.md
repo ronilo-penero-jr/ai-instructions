@@ -5,7 +5,7 @@ business logic, data models, migrations, background jobs, integrations, and
 backend features that call an LLM. It plans first, waits for approval,
 builds with tests, verifies, and returns a fixed report.
 
-**Current version:** `backend-development-v1.0.0`
+**Current version:** `backend-development-v1.0.1`
 
 ## Files
 
@@ -16,6 +16,7 @@ builds with tests, verifies, and returns a fixed report.
 | `reference/backend-standards.md` | API, validation, data, migrations, reliability, observability, security, testing defaults | Any code change |
 | `reference/ai-features.md` | Rules for backend code that calls an LLM | Only when relevant |
 | `evals/cases.md` | Fixed test set, rubric, scorecard | When the agent changes |
+| `evals/results/` | Notes from each eval run | When the agent changes |
 
 The system prompt stays short and loads the reference files on demand, so the
 agent's context isn't filled with rules it doesn't need for the task.
@@ -61,4 +62,10 @@ Structured on the guidelines of
 
 ## Changelog
 
-- **v1.0.0** (2026-12-27): first version. Baseline evals not yet run.
+- **v1.0.1** (2026-12-27): first eval run (see `evals/results/v1.0.0.md`).
+  v1.0.0 passed all 12 cases; plans and reports ran long. Added length caps
+  (plan about 30 lines, report about 20, at most three open questions with
+  defaults), told it to leave `.claude/` and `node_modules/` out of code
+  searches, and added a test-cleanup rule to `reference/backend-standards.md`.
+  v1.0.1 itself has not been re-scored yet.
+- **v1.0.0** (2026-12-27): first version.

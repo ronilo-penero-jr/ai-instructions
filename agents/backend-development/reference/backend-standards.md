@@ -88,4 +88,6 @@ the report; don't change it in passing.
 - Use a seeded faker and shared factories for test data, not `"test"`/`"foo"`.
 - Cover the unhappy paths you added: validation errors, auth failures,
   dependency failures, empty results.
+- Clean up servers, connections and timers in an after-hook or `finally`,
+  so a failing assertion can't leave the test run hanging.
 - Keep coverage at or above the project floor.
