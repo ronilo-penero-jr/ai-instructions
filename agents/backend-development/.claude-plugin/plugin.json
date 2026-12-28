@@ -1,0 +1,9 @@
+{
+  "name": "backend-development",
+  "description": "Backend engineer subagent for server-side work: APIs, business logic, data models, migrations, background jobs, integrations, and backend features that call an LLM. Plans first, waits for approval, builds with tests, verifies, and returns a fixed report.",
+  "version": "1.0.2",
+  "author": {
+    "name": "Ronilo Penero Jr."
+  },
+  "repository": "https://github.com/ronilo-penero-jr/ai-instructions"
+}
