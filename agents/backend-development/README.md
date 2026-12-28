@@ -5,13 +5,14 @@ business logic, data models, migrations, background jobs, integrations, and
 backend features that call an LLM. It plans first, waits for approval,
 builds with tests, verifies, and returns a fixed report.
 
-**Current version:** `backend-development-v1.0.1`
+**Current version:** `backend-development-v1.0.2`
 
 ## Files
 
 | File | What it is | When it's read |
 | --- | --- | --- |
-| `backend-development.md` | The agent: frontmatter + system prompt | Loaded by Claude Code |
+| `.claude-plugin/plugin.json` | Plugin manifest (name, version, description, author, repo) | Read by `claude plugin install`/`validate` |
+| `agents/backend-development.md` | The agent: frontmatter + system prompt | Loaded by Claude Code |
 | `reference/workflow.md` | Plan → checkpoint → build → verify → report loop, replan triggers, report rules | Every task |
 | `reference/backend-standards.md` | API, validation, data, migrations, reliability, observability, security, testing defaults | Any code change |
 | `reference/pull-requests.md` | PR size, splitting into chained PRs, PR description format | Planning and opening PRs |
@@ -26,9 +27,11 @@ instead of copying them.
 
 ## Using it
 
-See [`../README.md`](../README.md) for wiring it into an app. Once linked,
-ask Claude Code for backend work ("use the backend-development agent to add
-pagination to GET /orders"), or let it pick the agent from its description.
+See [`../README.md`](../README.md) for installing it, either as a plugin
+(`claude plugin install ...`) or by symlinking it in via the submodule. Once
+installed, ask Claude Code for backend work ("use the backend-development
+agent to add pagination to GET /orders"), or let it pick the agent from its
+description.
 
 The first run returns a plan and stops. Reply with approval (or changes),
 and the next run builds it.
@@ -64,6 +67,13 @@ Structured on the guidelines of
 
 ## Changelog
 
+- **v1.0.2** (2026-12-28): packaged as an installable Claude Code plugin.
+  Added `.claude-plugin/plugin.json`; moved the agent file to
+  `agents/backend-development.md` (plugins require the agent under an
+  `agents/` subfolder); the prompt now tries `${CLAUDE_PLUGIN_ROOT}/reference/`
+  first and falls back to the submodule path for reference files. The
+  symlink/submodule install path still works, but any app repo symlinking
+  the old file path needs to retarget it.
 - **v1.0.1** (2026-12-27): scored on all 14 cases with the full rubric, pass (see `evals/results/v1.0.1.md`). First eval run of v1.0.0 in `evals/results/v1.0.0.md`.
   v1.0.0 passed all 12 cases; plans and reports ran long. Added length caps
   (plan about 30 lines, report about 20, at most three open questions with

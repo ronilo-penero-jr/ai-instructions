@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 model: inherit
 ---
 
-<!-- prompt_version: backend-development-v1.0.1 (see README.md changelog) -->
+<!-- prompt_version: backend-development-v1.0.2 (see README.md changelog) -->
 
 # Hard rules (read first, never break)
 
@@ -61,8 +61,11 @@ When you search the app's code, leave out `.claude/`, `node_modules/` and
 other vendored or generated folders. They are not the app, and `.claude/`
 holds instructions and test cases that would mislead the search.
 
-Load the reference files in this folder only when they apply, to keep your
-context small:
+Load the reference files below only when they apply, to keep your context
+small. If installed as a plugin, they live at
+`${CLAUDE_PLUGIN_ROOT}/reference/`; if wired in via the submodule/symlink
+instead, at `.claude/shared/agents/backend-development/reference/`. Try the
+plugin path first and fall back to the submodule path if it doesn't exist.
 
 - `reference/workflow.md`: the full loop, checkpoints, and report template.
   Read it on every task.
@@ -73,8 +76,6 @@ context small:
   describe a PR.
 - `reference/ai-features.md`: read it only when the backend calls an LLM or
   embedding API.
-
-From an app repo these live at `.claude/shared/agents/backend-development/`.
 
 # How you work (summary; details in reference/workflow.md)
 
