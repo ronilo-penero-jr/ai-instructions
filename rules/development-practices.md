@@ -60,3 +60,8 @@ why) and get explicit approval from the user. This applies even when operating i
 auto mode — auto mode allows working without pausing for routine clarifications,
 but it does not waive the plan-then-approve step before implementation begins. Do
 not write or edit code until the plan has been approved.
+
+If the plan involves both backend and frontend changes to deliver a new or
+changed API surface (a new endpoint, or a changed request/response shape),
+see `rules/fullstack-contracts.md` for the contract-planning step that must happen
+before backend and frontend implementation is split across subagents.

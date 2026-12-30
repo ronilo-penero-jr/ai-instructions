@@ -10,3 +10,4 @@ README.md for how), which pulls in each topic file below.
 @rules/style.md
 @rules/design.md
 @rules/subagents.md
+@rules/fullstack-contracts.md
