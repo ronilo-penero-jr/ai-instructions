@@ -9,3 +9,4 @@ README.md for how), which pulls in each topic file below.
 @rules/security.md
 @rules/style.md
 @rules/design.md
+@rules/subagents.md
