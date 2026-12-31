@@ -19,29 +19,26 @@ copied out of the doc into code. If `DESIGN.md` describes something that
 doesn't have a corresponding token yet, add the token as part of that work,
 not as a follow-up.
 
-## Default basis: rdesystem
+## If a project depends on a shared design system
 
-Unless a project specifies a different basis, the design system a project's
-tokens build on is **rdesystem**
-(https://github.com/ronilo-penero-jr/rdesystem). Its own `DESIGN.md` is the
-baseline — read it before writing or reviewing a project's own `DESIGN.md`.
+When a project builds its tokens on a shared design-system package rather
+than defining everything locally, consume it as a real dependency, not by
+hand-mirroring values:
 
-Consume it as a real dependency, not by hand-mirroring values:
-
-- Depend on rdesystem's published tokens package (`@rde/tokens`) rather than
-  copying token values into the project. A version bump is how updates
-  arrive; copied values silently drift and no one notices.
+- Depend on its published tokens package rather than copying token values
+  into the project. A version bump is how updates arrive; copied values
+  silently drift and no one notices.
 - Define new tokens locally only for what's genuinely project-specific —
-  values rdesystem doesn't have an opinion on, or a documented deviation
-  (see below). Don't redefine a token rdesystem already provides just to
-  have a local copy.
+  values the shared system doesn't have an opinion on, or a documented
+  deviation (see below). Don't redefine a token the shared system already
+  provides just to have a local copy.
 
 ## Deviations must be written down
 
 If a project's `DESIGN.md` (or a specific instruction being followed) does
-not conform to — or deliberately deviates from — rdesystem's `DESIGN.md` or
-its tokens, note that deviation explicitly in the **project's own**
+not conform to — or deliberately deviates from — the design system it
+builds on, note that deviation explicitly in the **project's own**
 `DESIGN.md` (not in code comments, not only in a commit message). State what
-the deviation is and, where known, why. This keeps rdesystem's baseline
+the deviation is and, where known, why. This keeps the shared baseline
 trustworthy: anyone reading a project's `DESIGN.md` can tell what's inherited
 vs. intentionally different, without having to diff token files.
