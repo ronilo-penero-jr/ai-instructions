@@ -31,6 +31,23 @@ or just priority). This is the authoritative processing order — work the
 queue top to bottom absent a reason to jump ahead, and keep it current as
 jobs are added, reordered, or completed.
 
+Only one job runs at a time. Finish or explicitly pause a job (state why in
+its `memory.md`) before starting the next one on the list — never run two
+jobs concurrently.
+
+### Code-writing subagents: one per repo, never two in the same repo
+
+This overrides `rules/subagents.md`'s "delegate by default" for code changes
+made within a job: write a job's code directly, by yourself, unless the job
+touches 2+ repos. When it does, spawn exactly one code-writing subagent per
+repo — never two in the same repo, since concurrent writers there will
+produce conflicting changes. Repos run in parallel; a single repo never gets
+more than one writer.
+
+Subagents that don't write code — planning, research, test review, etc. —
+are unaffected by this: spawn as many as the job needs, in any repo, per the
+normal default in `rules/subagents.md`.
+
 ### Completion: capture before you delete
 
 When a job finishes:
