@@ -51,6 +51,11 @@ conflate them:**
 
 ## Cutting a release
 
+Cutting a release does not require creating a new branch — tag and create
+the GitHub Release directly from `main` (or `development` for a prerelease),
+unless the request explicitly says to branch, or the app's own `CLAUDE.md`
+overrides this default.
+
 **Before executing any release step** (tagging, pushing to
 `development`/`main`, bumping the version), present a short plan — target
 version, channel (alpha/beta/rc/stable), branches involved, and whether
