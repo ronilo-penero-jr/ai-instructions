@@ -11,3 +11,4 @@ README.md for how), which pulls in each topic file below.
 @rules/design.md
 @rules/subagents.md
 @rules/fullstack-contracts.md
+@rules/knowledge-management.md
